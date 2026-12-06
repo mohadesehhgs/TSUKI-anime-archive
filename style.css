@@ -1,0 +1,411 @@
+/* ==========================================================
+   TSUKI — Anime Archive
+   ========================================================== */
+
+:root {
+    --cream: #F3EBDD;
+    --sand: #E4DDC9;
+    --sand-dark: #D6CFB9;
+    --forest: #28352A;
+    --moss: #6B7A5A;
+    --moss-light: #A3B18A;
+    --white-soft: #FBF7EF;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(40, 53, 42, 0.10);
+    --shadow-hover: 0 14px 32px rgba(40, 53, 42, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+    color: var(--forest);
+    line-height: 1.9;
+    background-color: var(--cream);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(163, 177, 138, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(107, 122, 90, 0.18), transparent 45%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- Header / Nav ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(228, 221, 201, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(40, 53, 42, 0.10);
+}
+
+nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 5px; /* فقط برای حروف لاتین */
+}
+
+nav ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+nav a:hover {
+    background-color: var(--moss);
+    color: var(--cream);
+}
+
+nav a.active {
+    background-color: var(--forest);
+    color: var(--cream);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+    text-align: center;
+    padding: 50px 0 30px;
+}
+
+.hero-eyebrow {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: var(--moss);
+}
+
+.hero-title {
+    margin: 4px 0 8px;
+    font-size: clamp(40px, 8vw, 72px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    margin: 0 auto 28px;
+    max-width: 520px;
+    font-size: 18px;
+    color: var(--moss);
+}
+
+.hero-image {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto 10px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+}
+
+.hero-image img {
+    width: 100%;
+    height: clamp(220px, 45vw, 440px);
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.04);
+}
+
+.hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(40, 53, 42, 0.35), transparent 55%);
+    pointer-events: none;
+}
+
+/* ---------- Button ---------- */
+
+.button {
+    display: inline-block;
+    margin: 24px 0 10px;
+    padding: 13px 34px;
+    background-color: var(--forest);
+    color: var(--cream);
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: background-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.button:hover {
+    background-color: var(--moss);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ---------- Sections ---------- */
+
+.section-title,
+.about-title {
+    position: relative;
+    margin: 0 0 14px;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+}
+
+.section-title::after,
+.about-title::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background-color: var(--moss);
+}
+
+.featured {
+    padding: 50px 0 20px;
+    text-align: center;
+}
+
+.featured .section-title::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section-lead {
+    max-width: 620px;
+    margin: 0 auto 30px;
+    color: var(--moss);
+}
+
+/* ---------- Anime cards ---------- */
+
+.anime-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.anime-card {
+    padding: 14px;
+    text-align: center;
+    background-color: var(--sand);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.anime-card:hover {
+    transform: translateY(-8px);
+    background-color: var(--sand-dark);
+    box-shadow: var(--shadow-hover);
+}
+
+.anime-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.anime-card h3 {
+    margin: 14px 0 4px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.anime-card p {
+    margin: 2px 0;
+    font-size: 14px;
+    color: var(--moss);
+}
+
+.anime-card .year {
+    display: inline-block;
+    margin: 4px 0 6px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: var(--cream);
+    background-color: var(--moss);
+    border-radius: 999px;
+}
+
+/* ---------- About page ---------- */
+
+.page-section {
+    margin: 24px 0;
+    padding: 36px;
+    background-color: rgba(251, 247, 239, 0.75);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.page-section p {
+    margin: 0 0 14px;
+    font-size: 17px;
+}
+
+.page-section ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    list-style: none;
+    margin: 24px 0;
+    padding: 0;
+}
+
+.page-section ul li {
+    padding: 14px 18px;
+    background-color: var(--sand);
+    border-radius: 12px;
+    border-right: 4px solid var(--moss);
+    transition: transform 0.25s, background-color 0.25s;
+}
+
+.page-section ul li:hover {
+    transform: translateX(-4px);
+    background-color: var(--sand-dark);
+}
+
+.page-section img {
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-top: 10px;
+}
+
+/* ---------- Contact page ---------- */
+
+.contact-info,
+.contact-message {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 24px 28px;
+    background-color: var(--sand);
+    border-radius: var(--radius);
+}
+
+.contact-info ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-info ul li {
+    padding: 10px 0;
+    background: none;
+    border-radius: 0;
+    border-right: none;
+    border-bottom: 1px dashed rgba(40, 53, 42, 0.25);
+}
+
+.contact-info ul li:hover {
+    transform: none;
+    background: none;
+}
+
+.contact-info ul li:last-child {
+    border-bottom: none;
+}
+
+.contact-message.page-section {
+    max-width: 700px;
+    margin: 24px auto;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    margin-top: 40px;
+    padding: 24px 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--cream);
+    background-color: var(--forest);
+}
+
+footer span {
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+    nav {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 16px;
+    }
+
+    nav a {
+        padding: 5px 12px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding-top: 30px;
+    }
+
+    .page-section {
+        padding: 22px;
+    }
+
+    .anime-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .anime-card h3 {
+        font-size: 15px;
+    }
+}
